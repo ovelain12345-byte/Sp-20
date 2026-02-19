@@ -1,0 +1,245 @@
+#include <iostream>
+using namespace std;
+
+int main() {
+	setlocale(0, "");
+	string texture;
+	bool rotate = false;
+	int g = 0;
+	int a = 0;
+	int b = 0;
+	int size;
+	int type;
+	int fegure;
+	int much = 0;
+	cout << "[+] Программа - “Геометрические фигуры”\n[ 1 ] Линия\n[ 2 ] Квадрат\n[ 3 ] Прямоугольник\n[ 5 ] Решётка\n[ 6 ] Крестик\n[ 7 ] Плюс\n[ 8 ] Ромб\n[ 9 ] Змейка\nВыберите фигуру: ";
+	cin >> fegure;
+	switch (fegure) {
+	case 9:
+		system("cls");
+		cout << "[ + ] Размер: ";
+		cin >> size;
+		system("cls");
+		cout << "[ + ] Текстура:";
+		cin >> texture;
+		system("cls");
+		for (int i = 0; i < size; i++) {
+			for (int b = 0; b < size; b++) {
+				if (i % 2 == 0) {
+					cout << texture << " ";
+				}
+				else if (b == 0 and rotate == true) {
+					cout << texture << " ";
+				}
+				else if (b == size - 1 and rotate == false) {
+					cout << texture << " ";
+				}
+			    else {
+					cout << ". ";
+				}
+			}
+			if (i % 2 == 0) {
+			rotate = !rotate;
+			}
+			cout << endl;
+		}
+		break;
+	case 8:
+		system("cls");
+		cout << "[ + ] Размер: ";
+		cin >> size;
+		if (size % 2 == 0) {
+			size++;
+		}
+		system("cls");
+		cout << "[ + ] Текстура:";
+		cin >> texture;
+		system("cls");
+		for (int i = 0; i < size; i++) {
+			for (int b = 0; b < size; b++) {
+				if (b == size / 2 + i or b == size / 2 - i or b == size / 2 - size + i + 1 or b == size / 2 + size - i - 1) {
+					cout << texture << " ";
+				}
+				else {
+					cout << ". ";
+				}
+			}
+			cout << endl;
+		}
+		break;
+	case 7:
+		cout << "[ + ] Размер: ";
+		cin >> size;
+		cout << "[ + ] Текстура:";
+		cin >> texture;
+		system("cls");
+		for (int i = 0; i < size; i++) {
+			for (int b = 0; b < size; b++) {
+				if (i == size / 2 or b == size / 2) {
+					cout << texture << " ";
+				}
+				else {
+					cout << ". ";
+				}
+			}
+			cout << endl;
+		}
+		break;
+	case 6:
+		cout << "[ + ] Размер: ";
+		cin >> size;
+		cout << "[ + ] Текстура:";
+		cin >> texture;
+		system("cls");
+		for (int i = 0; i < size; i++) {
+			for (int b = 0; b < size; b++) {
+				if (b == i or b == size - i - 1) {
+					cout << texture << " ";
+				}
+				else {
+					cout << ". ";
+				}
+			}
+			cout << endl;
+		}
+		break;
+	case 5:
+		cout << "[ + ] Размер: ";
+		cin >> size;
+		cout << "[ + ] Текстура:";
+		cin >> texture;
+		system("cls");
+		for (int i = 1; i < size + 1; i++) {
+			for (int b = 1; b < size + 1; b++) {
+				if (b % 2 == 0 or i % 2 == 0) {
+					cout << " " << texture;
+				}
+				else {
+					cout << " .";
+				}
+			}
+			cout << endl;
+		}
+		break;
+	case 3:
+		system("cls");
+		cout << "[ + ] Фигура: “Линия”\n[ 1 ] Заполненный\n[ 2 ] Пустой\n[ + ] Выберите тип: ";
+		cin >> type;
+		if (type == 1) {
+			cout << "[ + ] Размер по ширине: ";
+			int sizex;
+			cin >> sizex;
+			system("cls");
+			cout << "[ + ] Размер по высоте: ";
+			int sizey;
+			cin >> sizey;
+			system("cls");
+			cout << "[ + ] Текстура:";
+			cin >> texture;
+			system("cls");
+			for (int i = 0; i < sizey; i++) {
+				for (int o = 0; o < sizex; o++) {
+					cout << texture << " ";
+				}
+				cout << endl;
+			}
+			break;
+		}
+		else if (type == 2) {
+			system("cls");
+			cout << "[ + ] Размер по ширине: ";
+			int sizex;
+			cin >> sizex;
+			system("cls");
+			cout << "[ + ] Размер по высоте: ";
+			int sizey;
+			cin >> sizey;
+			system("cls");
+			cout << "[ + ] Текстура:";
+			cin >> texture;
+			system("cls");
+			for (int i = 0; i < sizey; i++) {
+				for (int o = 0; o < sizex; o++) {
+					if (i > 0 and i < sizey - 1 and o > 0 and o < sizex - 1) {
+						cout << ". ";
+					}
+					else {
+						cout << texture << " ";
+					}
+				}
+				cout << endl;
+			}
+			break;
+		}
+		break;
+	case 1:
+		system("cls");
+		cout << "[ + ] Размер: ";
+		cin >> size;
+		cout << "[ + ] Текстура:";
+		cin >> texture;
+		system("cls");
+		for (size = size; size > 0; size--) {
+			cout << texture;
+		}
+		break;
+	case 2:
+		system("cls");
+		cout << "[ + ] Фигура: “Квадрат”\n[ 1 ] Заполненный\n[ 2 ] Пустой\n[ + ] Выберите тип: ";
+		cin >> type;
+		switch (type) {
+		case 2:
+			cout << "[ + ] Размер: ";
+			cin >> size;
+			cout << "[ + ] Текстура:";
+			cin >> texture;
+			system("cls");
+			much = size + much;
+			a = a + size;
+			b = b + size;
+			while (much > 0) {
+				cout << texture << " ";
+				much--;
+			}
+			g = size + g;
+			for (b; b > 2; b--) {
+				cout << endl;
+				cout << texture;
+				cout << " ";
+				for (g = size * 2 - 2; g > 2; g--) {
+					cout << " ";
+				}
+				cout << texture;
+				g = size + g;
+			}
+			cout << endl;
+			much = size + much;
+			while (much > 0) {
+				cout << texture << " ";
+				much--;
+			}
+			break;
+		case 1:
+			cout << "[ + ] Размер: ";
+			cin >> size;
+			cout << "[ + ] Текстура:";
+			cin >> texture;
+			system("cls");
+			much = size + much;
+			a = a + size;
+			for (a = a; a > 0; a--) {
+				while (much > 0) {
+					cout << texture << " ";
+					much--;
+				}
+				cout << endl;
+				much = size + much;
+			}
+			break;
+		default:
+			return 0;
+		}
+	default:
+		return 0;
+	}
+}
